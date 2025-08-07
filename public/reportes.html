@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me multaron? - Reportes</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /* Aquí puedes pegar los estilos CSS específicos que te había dado antes para el formulario de consulta */
+        /* O si ya están en 'estilos.css', asegúrate de que sean consistentes. */
+        /* Los estilos del formulario: .card, .alert, .form-group, button, #resultados, .infraccion-item, .error-message */
+        /* (Si tienes un archivo 'estilos.css' grande, podrías mover estos estilos ahí,
+           pero por ahora, tenerlos en <style> está bien para la prueba) */
+
+        /* Estilos específicos para este formulario si no están en estilos.css */
+        .consulta-infracciones-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+            margin: 20px auto; /* Centra el contenedor del formulario */
+        }
+        .consulta-infracciones-container h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .info-bar-infracciones {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 20px;
+            color: #856404;
+            font-size: 0.9em;
+        }
+        .form-group-infracciones {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group-infracciones label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group-infracciones input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .form-group-infracciones .hint {
+            display: block;
+            margin-top: 5px;
+            color: #888;
+            font-size: 0.8em;
+        }
+        .button-container-infracciones {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn-consultar {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        .btn-consultar:hover {
+            background-color: #218838;
+        }
+        #resultados-infracciones { /* Nuevo ID para evitar conflictos */
+            margin-top: 20px;
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .infraccion-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .infraccion-item p { margin: 5px 0; }
+        .infraccion-item strong { color: #333; }
+        .error-message-infracciones { /* Nuevo ID */
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>"Para realizar tu consulta debes ingresar tú código de vehículo"</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="notificarM.html">Registrar Multa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="https://scontent.fmvd1-1.fna.fbcdn.net/v/t39.30808-6/480134183_1048798243949055_4802693878149327183_n.jpg?stp=dst-jpg_p526x395_tt6&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ICLsqh8Lcx8Q7kNvwFrfqUc&_nc_oc=AdmDqkVkyDhQMYzC3U6cwH_mVePErubhhkl0Sk-srPRsXiIt8YBt-DBbHgnDlvrBu5Nx8qtheVnL5hEssYkMrlbm&_nc_zt=23&_nc_ht=scontent.fmvd1-1.fna&_nc_gid=PYjgJ8w4Mua0sYp9NevKDA&oh=00_AfMprEeYvSfFMiN1TaEXzk3X37IrsaFe37WEK-NW9rKOvg&oe=6868F5D0"
+                width="630" height="500">
+            <img src="https://scontent.fmvd1-1.fna.fbcdn.net/v/t39.30808-6/480279766_1048798213949058_8597364625102881351_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=R5l7sd1INfUQ7kNvwGrPOxG&_nc_oc=AdnJGba-XRhBKm6cHNmxJcQwtqejv_7uYvCuOCy9HTVPizaBfKY2967DloIFu8OmDps8dvo84xy28HzmTWlt17uL&_nc_zt=23&_nc_ht=scontent.fmvd1-1.fna&_nc_gid=fin8g3C5HGttZJWgwrY9mQ&oh=00_AfOJKAjmVt161ggMdU4awZxqIAW1S4T5_nKfm4DGij7p6Q&oe=6869105E"
+            width="630" height="500">
+        </div>
+
+        <div class="consulta-infracciones-container">
+            <h1>Consulta de infracciones</h1>
+
+            <div class="info-bar-infracciones">
+                Disponible a partir de transcurridas 72 horas hábiles de cometida la infracción
+            </div>
+
+            <form id="consultaForm"> <div class="form-group-infracciones">
+                    <label for="matricula" class="required">Matrícula</label>
+                    <input type="text" id="matricula" name="matricula" placeholder="Ingrese la matrícula">
+                    <div class="hint">Ejemplo SBW 9999</div>
+                </div>
+
+                <div class="form-group-infracciones">
+                    <label for="padron" class="required">Padrón</label>
+                    <input type="text" id="padron" name="padron" placeholder="Ingrese el padrón">
+                </div>
+
+                <div class="button-container-infracciones">
+                    <button type="submit" class="btn-consultar">Consultar</button>
+                </div>
+            </form>
+
+            <div id="resultados-infracciones"> </div>
+            <div id="mensaje-error-infracciones" class="error-message-infracciones"></div> </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ciudad random</p>
+    </footer>
+
+    <script>
+        // TODO ESTE BLOQUE SCRIPT ES CLAVE
+        document.getElementById('consultaForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); // Evitar el envío tradicional del formulario
+
+            const matricula = document.getElementById('matricula').value;
+            const padron = document.getElementById('padron').value;
+            const resultadosDiv = document.getElementById('resultados-infracciones'); // Usar nuevo ID
+            const mensajeErrorDiv = document.getElementById('mensaje-error-infracciones'); // Usar nuevo ID
+
+            resultadosDiv.innerHTML = ''; // Limpiar resultados anteriores
+            mensajeErrorDiv.innerHTML = ''; // Limpiar mensajes de error anteriores
+
+            try {
+                const response = await fetch('/consultar-infraccion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ matricula, padron })
+                });
+
+                if (response.ok) {
+                    const data = await response.json(); // Esperar la respuesta JSON del servidor
+                    if (data.length > 0) {
+                        data.forEach(infraccion => {
+                            const div = document.createElement('div');
+                            div.classList.add('infraccion-item');
+                            div.innerHTML = `
+                                <p><strong>ID Infracción:</strong> ${infraccion.id_infraccion}</p>
+                                <p><strong>Fecha/Hora:</strong> ${new Date(infraccion.fecha_hora).toLocaleString()}</p>
+                                <p><strong>Lugar:</strong> ${infraccion.lugar}</p>
+                                <p><strong>Descripción:</strong> ${infraccion.descripcion_infraccion}</p>
+                                <p><strong>Monto:</strong> $${infraccion.monto.toFixed(2)}</p>
+                                `;
+                            resultadosDiv.appendChild(div);
+                        });
+                    } else {
+                        resultadosDiv.innerHTML = '<p>No se encontraron infracciones con los datos proporcionados.</p>';
+                    }
+                } else {
+                    const errorText = await response.text();
+                    mensajeErrorDiv.innerHTML = `Error: ${errorText}`;
+                }
+            } catch (error) {
+                console.error('Error de red o del servidor:', error);
+                mensajeErrorDiv.innerHTML = 'Ocurrió un error al intentar conectar con el servidor.';
+            }
+        });
+    </script>
+</body>
+</html>

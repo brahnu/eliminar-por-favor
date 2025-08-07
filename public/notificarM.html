@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me multaron? - Reportes</title> <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>"Para registrar la multa, debes ingresar los datos del infractor y del vehículo"</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="https://media.elobservador.com.uy/p/66f2cb337a00f399177b4a9502bff8a3/adjuntos/363/imagenes/100/553/0100553783/1000x0/smart/aytruhvbp_2000x1500__1jpg.jpg"
+                width="600" height="500">
+            <img src="https://equiposautel.com/wp-content/uploads/2022/09/multa-de-transito.jpg"
+            width="600" height="500">
+              </div>
+        <div class="consulta-infracciones-container">
+            <h1>Registrar infracción</h1>
+
+            <div class="info-bar-infracciones">
+                La infracción será registrada en el transcurso del día.
+            </div>
+
+            <form>
+                <div class="form-group-infracciones">
+                    <label for="matricula" class="required">Matrícula</label>
+                    <input type="text" id="matricula" name="matricula" placeholder="Ingrese la matrícula">
+                    <div class="hint">Ejemplo SBW 9999</div>
+                </div>
+
+                <div class="form-group-infracciones">
+                    <label for="padron" class="required">Padrón</label>
+                    <input type="text" id="padron" name="padron" placeholder="Ingrese el padrón">
+                </div>
+                
+                <div class="form-group-infracciones">
+                    <label for="infraccion" class="required">infraccion</label>
+                    <input type="text" id="infraccion" name="infraccion" placeholder="Ingrese la infracción realizada">
+                </div>
+                <div class="button-container-infracciones">
+                    <button type="submit" class="btn-registrar">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ciudad random</p>
+    </footer>
+</body>
+</html>
